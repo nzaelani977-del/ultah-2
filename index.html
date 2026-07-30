@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e8);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:380px;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    animation:muncul 1s;
+}
+
+@keyframes muncul{
+from{transform:scale(.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+h1{
+    color:#ff4f8b;
+    margin-bottom:15px;
+}
+
+img{
+    width:180px;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+p{
+    line-height:1.6;
+    color:#555;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    background:#ff4f8b;
+    color:white;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff2d74;
+}
+
+#surprise{
+    display:none;
+    margin-top:20px;
+    color:#ff2d74;
+    font-size:20px;
+    font-weight:bold;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<img src="azel.jpg">
+
+<h2>azellia zahra</h2>
+
+<p>
+
+Selamat ulang tahun azell❤️<br><br>
+
+wish u all the best
+
+</p>
+
+<button onclick="buka()">Klik Di Sini 🎁</button>
+
+<div id="surprise">
+
+🎂 Semoga semua impianmu tercapai! ❤️
+
+</div>
+
+<audio id="musik" autoplay loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+function buka(){
+
+document.getElementById("surprise").style.display="block";
+
+}
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let hati=[];
+
+for(let i=0;i<80;i++){
+hati.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*5+2,
+d:Math.random()*2+1
+});
+}
+
+function gambar(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#ff4f8b";
+
+for(let i=0;i<hati.length;i++){
+
+ctx.beginPath();
+
+ctx.arc(hati[i].x,hati[i].y,hati[i].r,0,Math.PI*2);
+
+ctx.fill();
+
+hati[i].y+=hati[i].d;
+
+if(hati[i].y>canvas.height){
+hati[i].y=0;
+}
+
+}
+
+requestAnimationFrame(gambar);
+
+}
+
+gambar();
+
+</script>
+
+</body>
+  </html>
